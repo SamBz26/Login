@@ -1,0 +1,89 @@
+//Api URL base 
+const API_URL = 'http://localhost:3000/api';
+
+//Elementos del DOM
+const registroForm = document.getElementById('registroForm');
+const mensajeDiv = document.getElementById('mensaje');
+
+//Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    registroForm.addEventListener('submit', manejarRegistro);
+
+    //Verificar si el usuario ya esta autenticado
+    const usuarioId = localStorage.getItem('usuarioId');
+    if (usuarioId) {
+        //Si ya esta autenticado, redirigir a la pagina principal
+        window.location.href = 'index_template.html';
+    }
+});
+
+//Funcion para manejar el registro
+async function manejarRegistro(e) {
+    e.preventDefault();
+    
+    //Obtener valores del formulario
+    const nombre = document.getElementById('nombre').value;
+    const apellido = document.getElementById('apellido').value;
+    const telefono = document.getElementById('telefono').value;
+    const email = document.getElementById('email').value;
+    const clave = document.getElementById('clave').value;
+    const confirmarClave = document.getElementById('confirmarClave').value;
+
+    //Validar ue las contraseñas coincidan
+    if (clave !== confirmarClave) {
+        mostrarMensaje('Las contraseñas no coinciden', false);
+        return;
+    }
+
+    //Crear objeto de usuario
+    const usuario = {
+        nombre,
+        apellido,
+        telefono,
+        email,
+        clave,
+        rol:'cliente' //Por defecto, el rol es cliente
+    };
+
+    try {
+        //Enviar solicitud de registro
+        const response = await fetch(`${API_URL}/auth/registro`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(usuario)
+        });
+
+        const resultado = await response.json();
+
+        if (resultado.success) {
+            mostrarMensaje('Registro exitoso. Redirigiendo al login...', true);
+
+            //Redirigir al login despues de un breve retraso  
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        } else {
+            mostrarMensaje(resultado.message, false);
+        }
+    } catch (error) {
+        console.error('Error en registrar usuario:', error);
+        mostrarMensaje('Error al procesar el registro. Intente nuevamente.', false);
+    }
+}
+
+//Funcion para mostrar 
+function mostrarMensaje(texto, esExito) {
+    mensajeDiv.textContent = texto;
+    mensajeDiv.styleContent = texto;
+    mensajeDiv.style.display = 'block';
+
+    if (esExito) {
+        mensajeDiv.style.backgroundColor = '#d4edda';
+        mensajeDiv.style.color = '#155724';
+    } else {
+        mensajeDiv.style.backgroundColor = '#f8d7da';
+        mensajeDiv.style.color = '#721c24';
+    }
+}
