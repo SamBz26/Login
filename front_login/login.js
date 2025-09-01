@@ -6,14 +6,14 @@ const loginForm = document.getElementById('loginForm');
 const mensajeDiv = document.getElementById('mensaje');
 
 // Event Listeners
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {   
     loginForm.addEventListener('submit', manejarLogin);
 
     // Verificar si el usuario ya está autenticado
     const usuarioId = localStorage.getItem('usuarioId');
     if (usuarioId) {
         // Si ya está autenticado, redirigir a la página principal
-        window.location.href = 'index_template.html';
+        window.location.href = 'productos.html';
     }
 });
 

@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crud de Productos</title>
+    <title>CRUD de Productos</title>
 </head>
 <body>
-    <h1>Gestion de Productos</h1>
+    <h1>Gestión de Productos</h1>
 
-    <!--Formulari para crear/editar personas-->
+    <!-- Formulario para crear/editar personas -->
     <form id="personaForm">
-        <input type="hidden"id="id_producto">
+        <input type="hidden" id="id_producto">
 
         <div>
             <label for="nombre">Nombre Producto:</label>
@@ -18,44 +18,45 @@
         </div>
 
         <div>
-            <label for="descripcion">descripcion:</label>
+            <label for="descripcion">Descripción:</label>
             <input type="text" id="descripcion" required>
         </div>
 
         <div>
-            <label for="categoria">categorias:</label>
+            <label for="categoria">Categorías:</label>
             <select id="categoria" required>
-                <option value="" selected disabled>Seleccione</option>
-                <option value="CC">Celulares</option>
-                <option value="TI">Tablets</option>
-                <option value="CE">Computadores</option>
-                <option value="CE">Mouses</option>
-                <option value="CE">USB</option>
+                <option value="">Seleccione</option>
+                <option value="CE">Celulares</option>
+                <option value="TV">Tablets</option>
+                <option value="CE">Laptops</option>
+                <option value="CE">Mouse</option>
                 <option value="CE">Accesorios</option>
             </select>
         </div>
 
         <div>
-            <label for="entradas">Entradas</label>
+            <label for="entradas">Entradas:</label>
             <input type="number" id="entradas" required>
         </div>
+
         <div>
-            <label for="salidas">Salidas</label>
+            <label for="salidas">Salidas:</label>
             <input type="number" id="salidas" required>
         </div>
+
         <div>
-            <label for="stock">stock:</label>
+            <label for="stock">Stock:</label>
             <input type="number" id="stock" required>
         </div>
 
         <div>
             <label for="precio">Precio:</label>
-            <input type="number" id="precio"  step="0.01" required>
+            <input type="number" id="precio" step="0.01" required>
         </div>
 
-        <!--Seccion para manejo de imagenes-->
+        <!-- Sección para manejo de imágenes -->
         <div>
-            <label for="imagenes">Imagen:</label>
+            <label for="imagen">Imágenes:</label>
             <input type="file" id="imagen" accept="image/*">
             <img id="previewImagen" style="max-width: 200px; display: none;">
         </div>
@@ -63,23 +64,24 @@
         <button type="submit" id="btnGuardar">Guardar</button>
         <button type="button" id="btnCancelar">Cancelar</button>
     </form>
-        
-    <!--Conteedr para mostrar las personas-->
-    <div id="contenedorCards" style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;"></div>
+
+
+    <!-- Contenedor para mostrar las personas -->
+    <div id="contenedorCards" style="display: flex;flex-wrap: wrap; gap: 20px; margin-top: 20px;"></div>
 
     <template id="templateCard">
-        <div class="card-productos" style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; width: 250px; box-shadow: 0 2px 5px black; display: flex; flex-direction: column; align-items: center;">
+        <div class="card" style="border: 1px solid #ccc; padding: 16px; border-radius: 8px; width: 250px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;">
             <img class="imagen-productos" src="" alt="Imagen" style="max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px; display: none;">
-            <h3 class="nombre-productos"></h3>
-            <p class="descripcion-productos"  style="margin: 4px 0;"></p>
-            <p class="id-productos" style="margin: px 0; font-size: 0.9em; color: gray;"></p>
-            <div style="margin-top: 10px;">
+            <h3 class="card-title"></h3>
+            <p class="card-descripcion" style="margin: 4px 0;"></p>
+            <p class="card-precio" style="margin: 4px 0; font-size: 0.9em; color: gray;"></p>
+            <div>
                 <button class="btn-editar">Editar</button>
                 <button class="btn-eliminar">Eliminar</button>
             </div>
         </div>
     </template>
-    
+
     <script src="productos.js"></script>
 </body>
 </html>
